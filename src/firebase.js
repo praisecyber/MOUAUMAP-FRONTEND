@@ -225,6 +225,7 @@ export async function unregisterPushNotifications() {
     method: 'DELETE',
     body: JSON.stringify({ token })
   });
+  if (nativePushTokenListenerPromise) await nativePushTokenListenerPromise;
   if (native) {
     await FirebaseMessaging.deleteToken();
   } else if (configured && await isMessagingSupported()) {
@@ -238,12 +239,27 @@ export async function unregisterPushNotifications() {
 }
 
 export async function askCampusAssistant(message, history, places) {
-  const safePlaces = places.slice(0, 100).map(place => ({
-    name: place.name,
-    category: place.category,
-    info: place.info || '',
-    point: Array.isArray(place.point) ? place.point : undefined
-  }));
+  const safePlaces = [];
+  let contextSize = 0;
+  for (const place of places.slice(0, 100)) {
+    const entry = {
+      name: typeof place.name === 'string' ? place.name.slice(0, 120) : '',
+      category: typeof place.category === 'string' ? place.category.slice(0, 80) : '',
+      info: typeof place.info === 'string' ? place.info.slice(0, 180) : ''
+    };
+    if (!entry.name.trim() || !entry.category) continue;
+    if (
+      Array.isArray(place.point) &&
+      place.point.length === 2 &&
+      place.point.every(Number.isFinite)
+    ) {
+      entry.point = place.point;
+    }
+    const entrySize = entry.name.length + entry.category.length + entry.info.length;
+    if (contextSize + entrySize > 19_000) break;
+    contextSize += entrySize;
+    safePlaces.push(entry);
+  }
   return authenticatedRequest('/api/assistant', {
     method: 'POST',
     body: JSON.stringify({ message, history, places: safePlaces })

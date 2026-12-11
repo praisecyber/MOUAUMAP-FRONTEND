@@ -27,7 +27,15 @@ added.
 After adding the Android file, sync Capacitor so the Firebase plugins are
 registered in the generated Android project. The Android Gradle project already
 has the Google Services plugin dependency and applies it when that JSON file is
-present.
+present. From `frontend`, run:
+
+```powershell
+npm exec --yes --package=node@24 -- cap sync android
+```
+
+This copies the already-built `dist/` files and updates native plugin
+registration. The Firebase integration itself cannot be exercised on Android
+until the project-specific `google-services.json` is present.
 
 ## Frontend configuration
 
