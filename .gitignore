@@ -2,6 +2,9 @@ node_modules/
 release/
 .capacitor-input/
 
+# Local environment overrides
+.env
+
 # Generated bundles (npm run build)
 dist/app.js
 dist/app.css
