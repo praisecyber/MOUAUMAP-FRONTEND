@@ -1,0 +1,10 @@
+{
+  "appId": "com.mouau.campusmap",
+  "appName": "MOUAU Campus Map",
+  "webDir": "dist",
+  "plugins": {
+    "FirebaseAuthentication": {
+      "providers": ["google.com"]
+    }
+  }
+}

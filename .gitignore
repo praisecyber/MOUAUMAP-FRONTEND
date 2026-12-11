@@ -1,0 +1,19 @@
+node_modules/
+release/
+.capacitor-input/
+
+# Generated bundles (npm run build)
+dist/app.js
+dist/app.css
+dist/walk.js
+dist/walk.css
+dist/firebase-messaging-worker.js
+
+# Generated from assets/app-assets (npm run app-assets:sync)
+dist/app-assets/
+
+# Staged app binaries (scripts/stage-downloads.ps1)
+dist/downloads/
+
+# Generated desktop icon
+assets/icon.ico

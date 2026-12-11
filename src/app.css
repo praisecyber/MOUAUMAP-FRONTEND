@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@source './app.jsx';
+
+@layer theme {
+  :root {
+    --font-sans: "DM Sans", system-ui, sans-serif;
+    --font-display: "Manrope", "DM Sans", sans-serif;
+    --color-ink: #111111;
+    --color-brand: #1a8f3c;
+    --color-brand-dark: #0b3d1c;
+    --color-brand-soft: #eaf6ed;
+    --color-accent: #26bc29;
+    --color-line: #e2e8e3;
+    --color-muted: #5f6a62;
+  }
+}

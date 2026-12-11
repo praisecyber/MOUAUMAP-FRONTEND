@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MOUAU Campus Map</string>
+    <string name="title_activity_main">MOUAU Campus Map</string>
+    <string name="package_name">com.mouau.campusmap</string>
+    <string name="custom_url_scheme">com.mouau.campusmap</string>
+</resources>

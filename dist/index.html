@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore the Michael Okpara University of Agriculture campus in Umudike.">
+  <title>MOUAU Campus Map</title>
+  <meta name="theme-color" content="#12331e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MOUAU Map">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="logos/crest.png">
+  <link rel="apple-touch-icon" href="logos/crest-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="app.css?v=mouau-app-25">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    window.MOUAU_API_BASE = '';
+    window.MOUAU_FIREBASE_CONFIG = {
+      apiKey: 'YOUR_FIREBASE_WEB_API_KEY',
+      authDomain: 'YOUR_FIREBASE_PROJECT_ID.firebaseapp.com',
+      projectId: 'YOUR_FIREBASE_PROJECT_ID',
+      storageBucket: 'YOUR_FIREBASE_PROJECT_ID.firebasestorage.app',
+      messagingSenderId: 'YOUR_FIREBASE_MESSAGING_SENDER_ID',
+      appId: 'YOUR_FIREBASE_WEB_APP_ID',
+      measurementId: 'YOUR_FIREBASE_MEASUREMENT_ID'
+    };
+    window.MOUAU_VAPID_KEY = 'YOUR_FIREBASE_WEB_PUSH_VAPID_PUBLIC_KEY';
+  </script>
+  <script defer src="directory.js"></script>
+  <script defer src="app.js?v=mouau-app-25"></script>
+  <link rel="stylesheet" href="walk.css?v=mouau-app-25">
+  <script defer src="walk.js?v=mouau-app-25"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <div id="walking-mode"></div>
+  <script>
+    if ('serviceWorker' in navigator) {
+      var config = window.MOUAU_FIREBASE_CONFIG || {};
+      var requiredConfig = ['apiKey', 'authDomain', 'projectId', 'appId', 'messagingSenderId'];
+      var hasFirebaseConfig = requiredConfig.every(function (key) {
+        return typeof config[key] === 'string' && config[key].trim() && config[key].indexOf('YOUR_') !== 0;
+      });
+      var serviceWorkerUrl = new URL('sw.js', window.location.href);
+      if (hasFirebaseConfig) serviceWorkerUrl.searchParams.set('firebaseConfig', btoa(JSON.stringify(config)));
+      navigator.serviceWorker.register(serviceWorkerUrl).catch(function (error) {
+        console.error('Could not register the MOUAU app service worker.', error);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{
+  "name": "mouau-campus-map",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "build": "esbuild src/app.jsx --bundle --minify --jsx=automatic --outfile=dist/app.js && esbuild src/walk.jsx --bundle --minify --jsx=automatic --outfile=dist/walk.js && esbuild src/firebase-messaging-worker.js --bundle --minify --format=iife --outfile=dist/firebase-messaging-worker.js && tailwindcss -i src/app.css -o dist/app.css --minify && tailwindcss -i src/walk.css -o dist/walk.css --minify && npm run app-assets:sync",
+    "desktop": "npm run build && electron .",
+    "desktop:build": "npm run build && electron-builder --win nsis",
+    "app-assets:sync": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/sync-app-assets.ps1",
+    "downloads:stage": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/stage-downloads.ps1",
+    "android:assets": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/generate-android-assets.ps1",
+    "android:sync": "npm run build && npm exec --yes --package=node@24 -- cap sync android",
+    "android:apk": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build-android.ps1"
+  },
+  "dependencies": {
+    "@capacitor-firebase/analytics": "^8.7.0",
+    "@capacitor-firebase/authentication": "^8.7.0",
+    "@capacitor-firebase/messaging": "^8.7.0",
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/geolocation": "^9.0.0",
+    "firebase": "^12.6.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-icons": "^5.7.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5"
+  },
+  "build": {
+    "appId": "com.mouau.campusmap",
+    "productName": "MOUAU Campus Map",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "dist/**/*",
+      "!dist/downloads/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico",
+      "artifactName": "MOUAU-Campus-Map-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico"
+    }
+  }
+}
