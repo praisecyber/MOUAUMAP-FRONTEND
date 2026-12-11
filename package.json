@@ -5,7 +5,8 @@
   "type": "module",
   "main": "electron/main.cjs",
   "scripts": {
-    "build": "esbuild src/app.jsx --bundle --minify --jsx=automatic --outfile=dist/app.js && esbuild src/walk.jsx --bundle --minify --jsx=automatic --outfile=dist/walk.js && esbuild src/firebase-messaging-worker.js --bundle --minify --format=iife --outfile=dist/firebase-messaging-worker.js && tailwindcss -i src/app.css -o dist/app.css --minify && tailwindcss -i src/walk.css -o dist/walk.css --minify && npm run app-assets:sync",
+    "build": "npm run build:web && npm run app-assets:sync",
+    "build:web": "esbuild src/app.jsx --bundle --minify --jsx=automatic --outfile=dist/app.js && esbuild src/walk.jsx --bundle --minify --jsx=automatic --outfile=dist/walk.js && esbuild src/firebase-messaging-worker.js --bundle --minify --format=iife --outfile=dist/firebase-messaging-worker.js && tailwindcss -i src/app.css -o dist/app.css --minify && tailwindcss -i src/walk.css -o dist/walk.css --minify",
     "desktop": "npm run build && electron .",
     "desktop:build": "npm run build && electron-builder --win nsis",
     "app-assets:sync": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/sync-app-assets.ps1",
