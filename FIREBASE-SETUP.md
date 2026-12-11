@@ -1,28 +1,34 @@
-# Firebase setup
+# Firebase and MongoDB setup
 
-Firebase integration is wired into the MOUAU Campus Map, but it stays inactive
-until the Firebase project configuration and backend credentials below are
-added.
+MongoDB is the backend's primary database for places and push tokens. Firebase
+provides authentication, Analytics, Cloud Messaging, and the campus assistant
+identity. The web app config is set for Firebase project `mouau-map`; backend
+credentials and the backend URL still need to be configured to enable the
+backend-backed features.
 
 ## Firebase Console
 
 1. In Firebase Console, create or select the MOUAU project.
-2. Under **Authentication > Sign-in method**, enable **Email/Password** and
-   **Google**.
-3. Add a Web app and copy its Firebase config into `dist/index.html`, replacing
-   the `YOUR_...` placeholders in `window.MOUAU_FIREBASE_CONFIG`.
-   The Firebase web API key and app config are public client settings; do not
-   put service-account keys or other private credentials in this file.
+2. **Email/Password** and **Google** sign-in are enabled for `mouau-map`.
+   The authorized domains include `localhost`, Firebase's default domains,
+   and `mouaumap-phi.vercel.app`. Add each new production hostname here.
+3. The registered Web app's Firebase config is already in `dist/index.html`
+   under `window.MOUAU_FIREBASE_CONFIG`. If you switch Firebase projects,
+   replace it with the new Web app config. The Firebase web API key and app
+   config are public client settings; do not put service-account keys or other
+   private credentials in this file.
 4. Under **Analytics**, enable Google Analytics for the project if you want
    Firebase Analytics events.
-5. Under **Cloud Messaging > Web configuration**, create a Web Push certificate
-   and replace `YOUR_FIREBASE_WEB_PUSH_VAPID_PUBLIC_KEY` in
-   `window.MOUAU_VAPID_KEY` with its public key. Web push requires HTTPS in
+5. The Web Push public key has been generated and set in
+   `window.MOUAU_VAPID_KEY` in `dist/index.html`. Web push requires HTTPS in
    production (localhost is allowed for development).
-6. Add an Android app with package name `com.mouau.campusmap`. Add the
-   development and release signing certificate fingerprints to the project,
-   download `google-services.json`, and put it at
-   `android/app/google-services.json`. This file is git-ignored.
+6. The Android app uses package name `com.mouau.campusmap`, and its
+   `google-services.json` is at `android/app/google-services.json`. The debug
+   SHA-1 and SHA-256 fingerprints are registered, and the file was refreshed
+   after enabling Google sign-in. Before production Android sign-in, add the
+   release keystore's SHA-1 and SHA-256 fingerprints under
+   **Project settings > Your apps**, then download and replace the config file
+   again. This file is git-ignored.
 
 After adding the Android file, sync Capacitor so the Firebase plugins are
 registered in the generated Android project. The Android Gradle project already
@@ -34,20 +40,15 @@ npm exec --yes --package=node@24 -- cap sync android
 ```
 
 This copies the already-built `dist/` files and updates native plugin
-registration. The Firebase integration itself cannot be exercised on Android
-until the project-specific `google-services.json` is present.
+registration. The project's Android `google-services.json` is present and is
+processed by the Google Services Gradle plugin.
 
 ## Frontend configuration
 
-In `dist/index.html`, replace the placeholder values for:
-
-- `apiKey`
-- `authDomain`
-- `projectId`
-- `messagingSenderId`
-- `appId`
-- `measurementId` (when enabled for the project)
-- `window.MOUAU_VAPID_KEY`
+In `dist/index.html`, `window.MOUAU_FIREBASE_CONFIG` and
+`window.MOUAU_VAPID_KEY` are already set for project `mouau-map`. If using
+another Firebase project, replace them with that project's web app config and
+VAPID public key.
 
 Also set `window.MOUAU_API_BASE` to the deployed backend origin, without a
 trailing slash. The app uses that origin for Firebase ID-token verification,
@@ -63,6 +64,8 @@ same worker.
 
 Set these variables in the backend deployment environment:
 
+- `MONGODB_URI`: MongoDB Atlas connection URI (required; backend only).
+- `MONGODB_DB`: database name (optional; defaults to `mouau_campus_map`).
 - `FIREBASE_SERVICE_ACCOUNT_JSON`: full service-account JSON as an environment
   variable, or use Google Application Default Credentials in the host.
 - `FIREBASE_PROJECT_ID`: optional project ID override.
@@ -92,6 +95,9 @@ return an explicit `503` rather than a fabricated answer.
 - `/api/push/send` requires `x-api-key` and sends to one supplied FCM token.
   The API does not include an unauthenticated broadcast route.
 
-Push tokens are stored in `backend/data/push-tokens.json`, like the current
-JSON-based place store. Use persistent storage for production deployments
-whose local filesystem is reset on redeploy.
+Campus places and push tokens are stored in MongoDB collections named
+`places` and `push_tokens`. After configuring MongoDB, run
+`npm run seed:places` from `backend` to import the bundled campus directory
+before connecting the frontend. The backend exposes `/ready` to verify its
+MongoDB connection. The frontend uses MongoDB as its online directory source
+and keeps its bundled directory as an offline fallback.

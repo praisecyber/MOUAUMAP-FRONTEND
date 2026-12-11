@@ -845,12 +845,17 @@ function CampusMap({ onHome, onAccount, onRequestAuth, user }) {
   useEffect(() => {
     if (!window.MOUAU_API_BASE) return;
     fetch(window.MOUAU_API_BASE.replace(/\/$/, '') + '/api/places')
-      .then(response => response.ok ? response.json() : [])
-      .then(extra => {
-        if (!Array.isArray(extra) || !extra.length) return;
-        setPlaces(current => [...current, ...extra.filter(place => Array.isArray(place?.point))]);
+      .then(response => {
+        if (!response.ok) throw new Error(`Campus directory request failed (${response.status}).`);
+        return response.json();
       })
-      .catch(() => {});
+      .then(directory => {
+        if (!Array.isArray(directory)) throw new Error('Campus directory response is invalid.');
+        setPlaces(directory);
+      })
+      .catch(error => {
+        console.warn('Using the bundled campus directory because MongoDB could not be reached.', error);
+      });
   }, []);
 
   useEffect(() => {
