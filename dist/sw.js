@@ -1,5 +1,5 @@
 /* MOUAU Campus Map — offline service worker */
-const VERSION = 'mouau-app-25';
+const VERSION = 'mouau-app-26';
 const CACHE_NAME = 'mouau-campus-map-' + VERSION;
 
 const CORE_ASSETS = [

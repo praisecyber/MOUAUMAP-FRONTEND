@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Capacitor } from '@capacitor/core';
 import { Geolocation } from '@capacitor/geolocation';
-import { FiArrowRight, FiArrowUpRight, FiBell, FiCheckCircle, FiCompass, FiDownload, FiGift, FiHome, FiLogOut, FiMapPin, FiMessageCircle, FiNavigation, FiPlusSquare, FiSearch, FiSend, FiShare2, FiUser, FiWifiOff, FiX } from 'react-icons/fi';
+import { FiArrowLeft, FiArrowRight, FiArrowUpRight, FiBell, FiCheckCircle, FiCompass, FiDownload, FiGift, FiHome, FiLogOut, FiMapPin, FiMessageCircle, FiNavigation, FiPlusSquare, FiSearch, FiSend, FiShare2, FiUser, FiWifiOff, FiX } from 'react-icons/fi';
 import { FaAndroid, FaApple, FaWindows } from 'react-icons/fa';
 import {
   askCampusAssistant,
@@ -81,6 +81,24 @@ const buttonPrimary = buttonBase + ' bg-[#1a8f3c] text-white shadow-sm hover:bg-
 const buttonDarkPrimary = buttonBase + ' bg-[#76c986] text-[#102416] shadow-[0_12px_30px_rgba(54,145,77,.22)] hover:bg-[#8ad596] focus-visible:outline-[#a2e8ad]';
 const buttonDarkSecondary = buttonBase + ' border border-white/25 bg-white/[.04] text-white hover:bg-white/10 focus-visible:outline-white';
 const buttonText = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-2 py-2 text-sm font-bold text-[#1a8f3c] transition-colors hover:text-[#12331e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a8f3c]';
+
+/* Shared top-bar chrome — one brand bar for the landing page and the map app. */
+const headerShell = 'sticky top-0 z-40 border-b border-white/10 bg-[#12331e]/95 text-white shadow-[0_10px_30px_rgba(8,26,15,.28)] backdrop-blur-xl';
+const headerBrand = 'flex min-w-0 items-center gap-3 rounded-xl text-white no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a2e8ad]';
+const headerCrestBox = 'grid h-11 w-11 flex-none place-items-center rounded-2xl border border-white/15 bg-white p-1.5 shadow-[0_6px_18px_rgba(0,0,0,.25)]';
+const headerTitle = "block truncate font-['Manrope'] text-[.95rem] font-extrabold tracking-[-.02em] sm:text-[1.05rem]";
+const headerSubtitle = 'block truncate text-[.72rem] font-medium text-[#a9c9b3]';
+const headerNavLink = 'group relative rounded-lg px-3 py-2 text-[.84rem] font-bold text-[#cfe3d5] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a2e8ad]';
+const headerNavUnderline = 'pointer-events-none absolute inset-x-3 bottom-1 h-[3px] origin-left scale-x-0 rounded-full bg-[#86d69a] transition-transform duration-200 group-hover:scale-x-100';
+const headerGhostButton = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[.05] px-3.5 text-[.8rem] font-bold text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a2e8ad]';
+const headerIconButton = 'grid h-10 w-10 flex-none place-items-center rounded-full border border-white/20 bg-white/[.05] text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a2e8ad]';
+const headerPrimaryButton = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-[#76c986] px-4 text-[.8rem] font-bold text-[#102416] shadow-[0_8px_22px_rgba(54,145,77,.28)] transition hover:bg-[#8ad596] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a2e8ad]';
+
+const mobileNavItems = [
+  { label: 'Explore pathways', href: '#pathways', icon: FiCompass },
+  { label: 'Campus places', href: '#places', icon: FiMapPin },
+  { label: 'Install the app', href: '#install', icon: FiDownload }
+];
 
 const campusAreas = [
   { label: 'Campus Access & Core Landmarks', icon: MdLocationOn },
@@ -195,34 +213,32 @@ function LandingPage({ onExplore, onDownloads, onAction, onAccount, user }) {
 
   return (
     <div id="top" className="min-h-screen overflow-x-clip bg-[#f5f7f2] text-[#162018] font-['DM_Sans'] antialiased">
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#12331e]/90 text-white shadow-[0_8px_24px_rgba(0,0,0,.12)] backdrop-blur-xl">
+      <header className={headerShell}>
         <div className="max-w-6xl mx-auto px-4 sm:px-10">
-          <nav aria-label="Main navigation" className="flex min-h-[76px] items-center justify-between gap-3 sm:gap-6">
-            <a href="#top" className="flex min-w-0 items-center gap-2.5 rounded-xl text-white no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a2e8ad] sm:gap-3">
-              <span className="grid h-10 w-10 flex-none place-items-center rounded-xl border border-white/15 bg-white p-1.5 shadow-lg sm:h-11 sm:w-11">
+          <nav aria-label="Main navigation" className="flex min-h-[72px] items-center justify-between gap-3 sm:min-h-[80px] sm:gap-6">
+            <a href="#top" className={headerBrand}>
+              <span className={headerCrestBox}>
                 <img src="logos/crest.png" alt="" width="40" height="40" className="h-full w-full object-contain" />
               </span>
               <span className="min-w-0">
-                <strong className="block truncate font-['Manrope'] text-[.9rem] sm:text-[1.02rem]">MOUAU Campus Map</strong>
-                <small className="hidden truncate text-[.72rem] text-[#c8dacd] sm:block">Michael Okpara University of Agriculture</small>
+                <strong className={headerTitle}>MOUAU Campus Map</strong>
+                <small className={headerSubtitle + ' hidden sm:block'}>Michael Okpara University of Agriculture</small>
               </span>
             </a>
 
-            <div className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[.05] p-1 lg:flex">
-              <a href="#pathways" className="rounded-full px-4 py-2 text-sm font-bold text-[#d7e4da] transition hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#a2e8ad]">Explore</a>
-              <a href="#places" className="rounded-full px-4 py-2 text-sm font-bold text-[#d7e4da] transition hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#a2e8ad]">Places</a>
-              <a href="#install" className="rounded-full px-4 py-2 text-sm font-bold text-[#d7e4da] transition hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#a2e8ad]">Install</a>
-              <button type="button" onClick={onDownloads} className="rounded-full px-4 py-2 text-sm font-bold text-[#d7e4da] transition hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#a2e8ad]">Downloads</button>
+            <div className="hidden items-center gap-1 lg:flex">
+              <a href="#pathways" className={headerNavLink}>Explore<span aria-hidden="true" className={headerNavUnderline} /></a>
+              <a href="#places" className={headerNavLink}>Places<span aria-hidden="true" className={headerNavUnderline} /></a>
+              <a href="#install" className={headerNavLink}>Install<span aria-hidden="true" className={headerNavUnderline} /></a>
+              <button type="button" onClick={onDownloads} className={headerNavLink}>Downloads<span aria-hidden="true" className={headerNavUnderline} /></button>
             </div>
 
             <div className="flex flex-none items-center gap-2">
-              <button type="button" onClick={onAccount}
-                className="inline-flex min-h-11 max-w-[150px] items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[.05] px-3 text-[.8rem] font-bold text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a2e8ad]">
+              <button type="button" onClick={onAccount} className={headerGhostButton + ' max-w-[150px]'}>
                 <FiUser aria-hidden="true" size={16} />
-                <span className="max-w-[100px] truncate">{user?.displayName || user?.email || 'Sign in'}</span>
+                <span className="max-w-[90px] truncate">{user?.displayName || user?.email || 'Sign in'}</span>
               </button>
-              <button onClick={onExplore}
-                className={buttonDarkPrimary + ' min-h-11 gap-1.5 px-3 text-[.8rem] sm:gap-2 sm:px-4'}>
+              <button type="button" onClick={onExplore} className={headerPrimaryButton}>
                 <span className="sm:hidden">Map</span>
                 <span className="hidden sm:inline">Open map</span>
                 <FiArrowUpRight aria-hidden="true" size={16} />
@@ -230,18 +246,29 @@ function LandingPage({ onExplore, onDownloads, onAction, onAccount, user }) {
               <button type="button" aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={mobileMenuOpen} aria-controls="mobile-navigation"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-white/[.05] text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a2e8ad] lg:hidden">
+                className={headerIconButton + ' lg:hidden'}>
                 {mobileMenuOpen ? <MdClose aria-hidden="true" size={22} /> : <MdMenu aria-hidden="true" size={22} />}
               </button>
             </div>
           </nav>
 
           {mobileMenuOpen && (
-            <nav id="mobile-navigation" aria-label="Mobile navigation" className="grid gap-1 border-t border-white/10 pb-3 pt-2 lg:hidden">
-              <a href="#pathways" onClick={() => setMobileMenuOpen(false)} className="rounded-xl px-4 py-3 text-sm font-bold text-[#e2eee5] transition hover:bg-white/10">Explore pathways</a>
-              <a href="#places" onClick={() => setMobileMenuOpen(false)} className="rounded-xl px-4 py-3 text-sm font-bold text-[#e2eee5] transition hover:bg-white/10">Campus places</a>
-              <a href="#install" onClick={() => setMobileMenuOpen(false)} className="rounded-xl px-4 py-3 text-sm font-bold text-[#e2eee5] transition hover:bg-white/10">Install the app</a>
-              <button type="button" onClick={() => { setMobileMenuOpen(false); onDownloads(); }} className="rounded-xl px-4 py-3 text-left text-sm font-bold text-[#e2eee5] transition hover:bg-white/10">Download apps</button>
+            <nav id="mobile-navigation" aria-label="Mobile navigation" className="grid gap-1 border-t border-white/10 pb-4 pt-3 lg:hidden">
+              {mobileNavItems.map(item => {
+                const Icon = item.icon;
+                return (
+                  <a key={item.href} href={item.href} onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-[#dceade] transition hover:bg-white/10">
+                    <Icon aria-hidden="true" size={18} className="text-[#86d69a]" />
+                    {item.label}
+                  </a>
+                );
+              })}
+              <button type="button" onClick={() => { setMobileMenuOpen(false); onDownloads(); }}
+                className="flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-bold text-[#dceade] transition hover:bg-white/10">
+                <FiDownload aria-hidden="true" size={18} className="text-[#86d69a]" />
+                Download apps
+              </button>
             </nav>
           )}
         </div>
@@ -252,7 +279,7 @@ function LandingPage({ onExplore, onDownloads, onAction, onAccount, user }) {
         <div className="absolute -right-52 -top-52 h-[500px] w-[500px] rounded-full border-[90px] border-[#86d69a]/10" />
         <div className="relative max-w-6xl mx-auto px-5 sm:px-10">
           <div className="grid min-h-[600px] items-center gap-10 pb-14 pt-8 sm:min-h-[650px] sm:gap-12 sm:pb-16 sm:pt-10 md:grid-cols-[1.08fr_.92fr] md:pb-20 md:pt-6">
-            <div className="relative z-10">
+            <div className="relative z-10 order-1">
               <h1 className="m-0 max-w-[680px] font-['Manrope'] text-[clamp(2.7rem,9.5vw,6.25rem)] font-extrabold leading-[.92] tracking-[-.07em]">
                 Find your way.<br />
                 <span className="text-[#86d69a]">Own the campus.</span>
@@ -271,14 +298,9 @@ function LandingPage({ onExplore, onDownloads, onAction, onAccount, user }) {
                   Explore web map <FiArrowUpRight aria-hidden="true" size={18} />
                 </button>
               </div>
-              <div className="mt-9 grid max-w-[520px] grid-cols-3 divide-x divide-white/15 border-t border-white/10 pt-5">
-                <div><strong className="block font-['Manrope'] text-2xl text-white">60+</strong><small className="text-[#bcd1c1]">Campus places</small></div>
-                <div className="pl-5"><strong className="block font-['Manrope'] text-2xl text-white">1 tap</strong><small className="text-[#bcd1c1]">Walking routes</small></div>
-                <div className="pl-5"><strong className="block font-['Manrope'] text-2xl text-white">Free</strong><small className="text-[#bcd1c1]">Always</small></div>
-              </div>
             </div>
 
-            <div className="relative mx-auto h-[560px] w-full max-w-[470px]">
+            <div className="relative mx-auto order-3 h-[560px] w-full max-w-[470px] md:order-none">
               <div className="absolute left-1/2 top-8 h-[500px] w-[min(282px,76vw)] -translate-x-1/2 rotate-[3deg] rounded-[40px] border-[8px] border-[#eaf0eb] bg-[#f5f7f2] p-[3px] shadow-[0_35px_80px_rgba(0,0,0,.38)] sm:top-6 sm:h-[510px] sm:w-[290px] sm:rotate-[4deg]">
                 <div className="relative h-full overflow-hidden rounded-[30px] bg-[#f5f7f2]">
                   <div aria-hidden="true" className="absolute left-1/2 top-2 z-20 h-[19px] w-[76px] -translate-x-1/2 rounded-full bg-[#e6ece7]" />
@@ -311,6 +333,7 @@ function LandingPage({ onExplore, onDownloads, onAction, onAccount, user }) {
                           <FiArrowRight aria-hidden="true" size={13} className="ml-auto text-[#8b9b8e]" />
                         </div>
                       </div>
+
                       <div className="mt-2 flex gap-1.5 overflow-hidden">
                         {['Academics', 'Hostels', 'Libraries', 'Services'].map((item, index) => (
                           <span key={item} className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-[8px] font-bold ${index === 0 ? 'bg-[#286d3d] text-white' : 'border border-[#e8eee8] bg-white text-[#5d6a60]'}`}>
@@ -449,10 +472,6 @@ function LandingPage({ onExplore, onDownloads, onAction, onAccount, user }) {
           <p className="mt-4 max-w-2xl text-[#68786d] text-[.95rem] leading-relaxed">
             A glimpse of some of the landmarks you will find pinned on the map. Tap any card to open the full directory.
           </p>
-          <p className="mt-3 text-xs text-[#7a887e]">
-            Photographs sourced from the <a href="https://mouau.edu.ng" target="_blank" rel="noreferrer" className="font-bold text-[#1a8f3c] underline underline-offset-2">official MOUAU website</a> and the <a href="https://fmino.gov.ng/abia-makes-history-as-nigerias-first-manu-tech-unipod-opens/" target="_blank" rel="noreferrer" className="font-bold text-[#1a8f3c] underline underline-offset-2">Federal Ministry of Information’s UniPod launch report</a>.
-          </p>
-
           <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {gallery.map(item => (
               <figure key={item.name}
@@ -1005,30 +1024,32 @@ function CampusMap({ onHome, onAccount, onRequestAuth, user }) {
   return (
     <>
       {/* Header */}
-      <header className="h-16 sm:h-[72px] flex items-center justify-between gap-2 sm:gap-4 px-4 sm:px-[26px] text-white bg-[#111111] border-b border-white/10">
-        <div className="flex items-center gap-3 min-w-0">
-          <button onClick={onHome} aria-label="Back to home"
-            className="grid place-items-center flex-none w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 border-0 text-white">
-            ←
-          </button>
-          <img className="flex-none w-10 h-10 sm:w-11 sm:h-11 object-contain p-1 rounded-xl bg-white shadow-[0_5px_18px_rgba(0,0,0,.18)]"
-            src="logos/crest.png" alt="MOUAU crest" width="44" height="44" />
-          <div className="min-w-0">
-            <strong className="block font-['Manrope'] text-[1.02rem] tracking-tight truncate">MOUAU Campus Map</strong>
-            <small className="block mt-0.5 text-[#d3e6d8] text-[.76rem] truncate">Michael Okpara University of Agriculture</small>
+      <header className={headerShell}>
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:h-[72px] sm:gap-4 sm:px-10">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+            <button type="button" onClick={onHome} aria-label="Back to home"
+              className={headerIconButton}>
+              <FiArrowLeft aria-hidden="true" size={18} />
+            </button>
+            <span className={headerCrestBox}>
+              <img className="h-full w-full object-contain" src="logos/crest.png" alt="" width="40" height="40" />
+            </span>
+            <div className="min-w-0">
+              <strong className={headerTitle}>MOUAU Campus Map</strong>
+              <small className={headerSubtitle}>Michael Okpara University of Agriculture</small>
+            </div>
           </div>
-        </div>
-        <div className="flex flex-none items-center gap-2">
-          <button type="button" onClick={onAccount}
-            className="inline-flex max-w-[145px] items-center gap-1.5 rounded-full border border-white/25 bg-white/5 px-2.5 py-2 text-[.75rem] font-bold text-white hover:bg-white/10">
-            <FiUser aria-hidden="true" size={15} />
-            <span className="max-w-[92px] truncate">{user?.displayName || user?.email || 'Sign in'}</span>
-          </button>
-          <a className="inline-flex items-center gap-2 flex-none text-white no-underline text-[.82rem] font-bold border border-white/25 rounded-full py-[9px] pl-[13px] pr-[11px] bg-white/5 hover:bg-white/10 transition-colors"
-            href="https://mouau.edu.ng/" target="_blank" rel="noopener">
-            <span className="max-[400px]:hidden">Visit university</span>
-            <b className="grid place-items-center w-6 h-6 rounded-full text-[#111111] bg-[#26bc29] text-[.85rem] not-italic" aria-hidden="true">↗</b>
-          </a>
+          <div className="flex flex-none items-center gap-2">
+            <button type="button" onClick={onAccount} className={headerGhostButton + ' max-w-[145px]'}>
+              <FiUser aria-hidden="true" size={15} />
+              <span className="max-w-[88px] truncate">{user?.displayName || user?.email || 'Sign in'}</span>
+            </button>
+            <a className={headerGhostButton + ' no-underline'} href="https://mouau.edu.ng/" target="_blank" rel="noopener"
+              aria-label="Visit the university website">
+              <span className="max-[400px]:hidden">Visit university</span>
+              <FiArrowUpRight aria-hidden="true" size={16} className="text-[#86d69a]" />
+            </a>
+          </div>
         </div>
       </header>
 
